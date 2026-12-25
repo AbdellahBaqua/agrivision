@@ -1,0 +1,8 @@
+torch
+numpy
+pandas
+opencv-python-headless
+pyyaml
+matplotlib
+streamlit
+plotly
