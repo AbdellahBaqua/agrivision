@@ -1,7 +1,13 @@
-data/
-data
-# contient des images du dataset, non redistribuables
-results/exemples.png
+/data/
+/data
+# seul le modèle de seed 0 est publié
+results/seed1/unet.pt
+results/seed1/exemples.png
+*.log
 __pycache__/
 .venv/
 *.pyc
+# tableau de bord : dépendances, site construit et données générées par src/export.py
+dashboard/node_modules/
+dashboard/dist/
+dashboard/public/data/

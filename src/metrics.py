@@ -6,6 +6,10 @@ def confusion(y, p, n=3):
 
 
 def iou(cm):
-    """IoU par classe = intersection / union, calculée sur tous les pixels cumulés."""
+    """IoU par classe = intersection / union, calculée sur tous les pixels cumulés.
+
+    NaN si la classe est absente de l'annotation et de la prédiction.
+    """
     tp = np.diag(cm)
-    return tp / np.maximum(cm.sum(0) + cm.sum(1) - tp, 1)
+    union = cm.sum(0) + cm.sum(1) - tp
+    return np.where(union > 0, tp / np.maximum(union, 1), np.nan)
